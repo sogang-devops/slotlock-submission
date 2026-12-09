@@ -1,0 +1,31 @@
+// Jenkins pipeline script path in this repository: slotlock-frontend/Jenkinsfile.sonar
+pipeline {
+    agent any
+
+    options {
+        timeout(time: 10, unit: 'MINUTES')
+        disableConcurrentBuilds()
+    }
+
+    stages {
+        stage('SonarQube Analysis') {
+            steps {
+                script {
+                    def scannerHome = tool 'SonarScanner'
+                    def frontendDir = fileExists('slotlock-frontend/package.json') ? 'slotlock-frontend' : '.'
+                    dir(frontendDir) {
+                        withSonarQubeEnv('SonarQube') {
+                            withEnv(["SONAR_SCANNER_HOME=${scannerHome}"]) {
+                                sh '''
+                                    "$SONAR_SCANNER_HOME/bin/sonar-scanner" \\
+                                        -Dsonar.projectKey=slotlock-frontend-dev \\
+                                        -Dsonar.sources=src
+                                '''
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

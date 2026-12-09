@@ -1,0 +1,38 @@
+// For a Jenkins job checking out the backend alone or the complete submission.
+pipeline {
+    agent any
+    options { disableConcurrentBuilds() }
+    parameters {
+        booleanParam(name: 'RUN_SONAR', defaultValue: false, description: 'Run analysis on your configured SonarQube installation')
+    }
+    stages {
+        stage('Build and test') {
+            steps {
+                script {
+                    env.BACKEND_DIR = fileExists('slotlock-backend/Dockerfile') ? 'slotlock-backend' : '.'
+                }
+                dir(env.BACKEND_DIR) { sh 'bash scripts/test-ci.sh' }
+            }
+            post {
+                always {
+                    dir(env.BACKEND_DIR) { junit testResults: 'reports/junit.xml', allowEmptyResults: true }
+                }
+            }
+        }
+        stage('SonarQube analysis') {
+            when { expression { params.RUN_SONAR } }
+            steps {
+                dir(env.BACKEND_DIR) {
+                    script {
+                        def scanner = tool 'SonarScanner'
+                        withSonarQubeEnv('sonarqube') {
+                            withEnv(["SCANNER_HOME=${scanner}"]) {
+                                sh '"$SCANNER_HOME/bin/sonar-scanner" -Dsonar.projectKey=slotlock-demo -Dsonar.sources=app,alembic -Dsonar.tests=tests -Dsonar.python.coverage.reportPaths=reports/coverage.xml'
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

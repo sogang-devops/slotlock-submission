@@ -1,0 +1,13 @@
+name: slotlock-frontend
+
+services:
+  web:
+    build: .
+    image: slotlock-web:latest
+    restart: unless-stopped
+    # ports 없음. 외부 진입은 nginx만
+
+networks:
+  default:
+    name: slotlock-net
+    external: true

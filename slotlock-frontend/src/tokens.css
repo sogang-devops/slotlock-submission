@@ -1,0 +1,36 @@
+:root {
+  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
+  --text-xs: 0.75rem; --text-sm: 0.875rem; --text-md: 1rem; --text-lg: 1.125rem; --text-xl: 1.5rem; --text-2xl: 1.75rem; --text-3xl: 2.25rem;
+  --text-display: clamp(2.75rem, 1.4rem + 4.8vw, 5.5rem);
+  --text-display-s: clamp(1.875rem, 1.35rem + 1.8vw, 2.75rem);
+  --text-section: 1.5rem; --text-title: 1.125rem; --text-lead: 1.125rem; --text-lead-l: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --ease-in: cubic-bezier(0.7, 0, 0.84, 0); --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms; --dur-short: 220ms; --dur-long: 420ms;
+  --container: 1360px; --gutter: 64px; --gap-columns: 32px; --section-gap-s: 120px; --section-gap: 144px; --section-gap-l: 176px;
+  --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
+
+  /* Surfaces: warm paper tinted toward the Sogang red hue, never pure white or black */
+  --color-paper: oklch(97.5% 0.008 80); --color-paper-2: oklch(95% 0.012 80); --color-paper-3: oklch(92% 0.016 80);
+  --color-surface: oklch(99% 0.004 80);
+  --color-ink: oklch(18% 0.01 60); --color-ink-2: oklch(32% 0.012 60); --color-muted: oklch(47% 0.02 65);
+  --color-rule: oklch(89% 0.014 75); --color-field: oklch(60% 0.02 70);
+
+  /* Brand: Sogang red (from the original #9b2335) and gold */
+  --color-accent: oklch(45% 0.16 18); --color-accent-hover: oklch(38% 0.13 18); --color-accent-soft: oklch(94% 0.02 15);
+  --color-accent-ink: oklch(98% 0.005 80); --color-accent-ink-2: oklch(90% 0.03 15); --color-focus: oklch(45% 0.16 18);
+  --color-gold: oklch(72% 0.1 90); --color-gold-soft: oklch(94% 0.045 90); --color-gold-ink: oklch(42% 0.07 85);
+
+  /* State colours */
+  --color-error: oklch(52% 0.19 27); --color-error-strong: oklch(42% 0.17 27); --color-error-soft: oklch(94% 0.03 25);
+  --color-success: oklch(50% 0.12 150); --color-success-strong: oklch(40% 0.1 150); --color-success-soft: oklch(94% 0.04 150);
+  --color-warning: oklch(48% 0.1 75);
+
+  /* Seat-plan zones (laptop-only areas) */
+  --color-zone: oklch(93% 0.035 205); --color-zone-rule: oklch(72% 0.06 215); --color-zone-ink: oklch(48% 0.07 215);
+  --color-zone-gold: oklch(90% 0.07 85); --color-zone-gold-rule: oklch(72% 0.11 85);
+
+  --font-display: "Black Han Sans", "IBM Plex Sans KR", ui-sans-serif, sans-serif; --font-body: "IBM Plex Sans KR", ui-sans-serif, system-ui, sans-serif; --font-outlier: var(--font-display);
+  --display-weight: 400;
+  --radius-card: 8px; --radius-control: 6px; --radius-pill: 999px; --rule-hair: 1px; --shadow-card: none;
+  --tracking-display: -0.01em;
+}
